@@ -29,8 +29,12 @@
     }
   }
 
-  knapp.addEventListener('click', () => {
+  knapp.addEventListener('click', async () => {
+    knapp.disabled = true
+    status.textContent = 'Vent litt medan me gir autolagringa tid. Ikkje endre kartet no.'
     try {
+      // Den gamle sida autolagrar etter 400 ms. Vent før me les siste lagring.
+      await new Promise((ferdig) => setTimeout(ferdig, 500))
       const lagra = les('medleiingskart.kart')
       const arbeid = les('medleiingskart.arbeid')
       const alleKart = {
@@ -54,9 +58,11 @@
       lenkje.click()
       lenkje.remove()
       setTimeout(() => URL.revokeObjectURL(adresse), 2000)
-      status.textContent = 'Fila er klar til nedlasting.'
+      status.textContent = 'Fila med dei sist lagra karta er klar til nedlasting.'
     } catch {
       status.textContent = 'Me fekk ikkje lese alle karta. Inga fil vart laga. Ikkje slett lagringa i nettlesaren.'
+    } finally {
+      knapp.disabled = false
     }
   })
 })()
